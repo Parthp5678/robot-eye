@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+MIRROR = True 
 
 low = np.array([100, 80, 80])
 high = np.array([120, 255, 255])
@@ -24,7 +25,8 @@ while True:
     if not ok:
         print("Cannot read the camera")
         break
-    frame = cv2.flip(frame, 1)
+    if MIRROR:
+        frame = cv2.flip(frame, 1)
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
     mask = cv2.inRange(hsv, low, high)
 
