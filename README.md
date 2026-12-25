@@ -2,8 +2,6 @@
 
 A webcam tracker that finds an object by its colour and turns its position into a robot command: LEFT, RIGHT, FORWARD, STOP or SEARCH.
 
-![Tracker following a blue tape measure](tracker.png)
-
 ## How it works
 
 1. Find every pixel close to the chosen colour.
