@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
-MIRROR = True 
+MIRROR = True
+VIEW = 60   # roughly how many degrees wide the camera sees	
 
 low = np.array([100, 80, 80])
 high = np.array([120, 255, 255])
@@ -55,6 +56,12 @@ while True:
     else:
         command = "FORWARD"
     cv2.putText(frame, command, (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (0, 255, 0), 3)
+    if found:
+        height = frame.shape[0]
+        centre_y = y + h // 2
+        pan = int(90 + (centre_x / width - 0.5) * VIEW)
+        tilt = int(90 + (centre_y / height - 0.5) * VIEW * 0.75)
+        cv2.putText(frame, f"{pan},{tilt}", (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 3)
     total = total + 1
     if found:
         seen = seen + 1
